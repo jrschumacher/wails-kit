@@ -33,6 +33,7 @@ jobs:
             chore
             revert
           scopes: |
+            annotate
             appdirs
             ci
             database
@@ -244,6 +245,27 @@ jobs:
       # Static checks, the licences, theme contrast, and that the committed dist/ matches a fresh build.
       - run: npm test
       # Every diagram type on the demo pages (they link frontend/ui's stylesheet) under a strict CSP, in the runner's Chrome.
+      - run: npm run test:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+  annotate-test:
+    name: Annotate Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/annotate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/annotate/package-lock.json
+      - run: npm ci
+      # The JSX and Vue source stamps, and hotkey parsing.
+      - run: npm test
+      # The overlay on its demo page (a strict CSP and a hostile stylesheet), in the runner's Chrome.
       - run: npm run test:browser
         env:
           CHROME_PATH: /usr/bin/google-chrome
