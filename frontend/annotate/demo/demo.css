@@ -1,0 +1,8 @@
+main { max-width: 640px; margin: 32px auto; padding: 0 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+.card h2 { margin: 0 0 4px; font-size: 15px; }
+.field { display: flex; gap: 8px; align-items: center; }
+.moved { margin-left: 200px; }
+/* Hostile to the overlay: the host element is a div straight under body. */
+body > div { font-size: 41px !important; display: none !important; color: red !important; }

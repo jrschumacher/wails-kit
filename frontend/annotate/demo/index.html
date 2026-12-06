@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Annotate demo</title>
+  <link rel="stylesheet" href="../../ui/dist/wails-kit-ui.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body class="wk-root">
+  <main data-src="demo/index.html:12">
+    <h1 data-src="demo/index.html:13">Settings</h1>
+    <form id="form" data-src="demo/index.html:14">
+      <label class="field" data-src="demo/index.html:15">Name <input class="wk-field" name="name" placeholder="Your name"></label>
+      <div class="cards">
+        <article class="card" data-src="demo/Card.jsx:4"><h2>Storage</h2><p>Where the app keeps its files.</p></article>
+        <article class="card" data-src="demo/Card.jsx:4"><h2>Updates</h2><p>How the app updates itself.</p></article>
+        <article class="card private" data-src="demo/Card.jsx:4"><h2>Account</h2><p class="secret">jr@example.com</p></article>
+      </div>
+      <p><a id="link" href="https://example.com/elsewhere">A link that must not be followed</a></p>
+      <button class="wk-button" id="save" type="submit" data-src="demo/index.html:23">Save</button>
+      <button id="move" type="button">Move Save</button>
+    </form>
+    <p id="log" aria-live="polite"></p>
+  </main>
+</body>
+</html>

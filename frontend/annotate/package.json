@@ -1,0 +1,38 @@
+{
+  "name": "@wails-kit/annotate",
+  "version": "0.1.0",
+  "description": "Dev-only overlay for Wails apps: comment on elements of the running app and read a coding agent's replies where the comment is. Threads are kept by wails-kit's dev/annotate Go package and served to the agent by its annotate-mcp server.",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jrschumacher/wails-kit.git",
+    "directory": "frontend/annotate"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./source/babel": "./source/babel.js",
+    "./source/vue": "./source/vue.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "src",
+    "source",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "8.1.5",
+    "@vue/compiler-dom": "3.5.47",
+    "playwright-core": "1.63.0"
+  }
+}

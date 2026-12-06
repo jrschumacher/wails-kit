@@ -310,6 +310,10 @@ The app's tasks kept on the Go side, so they survive a reloaded window: lifecycl
 
 Follows `tasks:changed` and shows long work outside the window: one grouped system notification when long work ends unfocused, Windows taskbar progress, a badge counting what needs the person, a question before quitting while work runs, and each window's background in the theme's `bg`. See [`desktop/README.md`](desktop/README.md).
 
+### [`dev/annotate`](dev/annotate/README.md) — Comment on the Running App for a Coding Agent
+
+Dev builds only. Click an element of the running app and say what should change; a coding agent reads the thread through an MCP server (`annotate-mcp`), changes the code and replies on the element's pin, and you resolve or reply. Threads are files in the project, so app restarts don't lose them. See [`dev/annotate/README.md`](dev/annotate/README.md).
+
 ### [`errors`](errors/README.md) — User-Facing Error Types
 
 Generic error types for Wails apps. Apps add their own domain-specific codes and messages.
@@ -522,6 +526,7 @@ for each group in schema.groups:
 | [`@wails-kit/ui`](frontend/ui/README.md) | `frontend/ui` | Base UI kit: tokens, components, custom elements, charts, a theme file and a settings window drawn from the schema; as an npm package or one prebuilt CSS file and ES module |
 | [`@wails-kit/diagram`](frontend/diagram/README.md) | `frontend/diagram` | Opt-in diagrams from Mermaid text (flowchart, sequence, state, class, entity-relationship, Gantt) themed by the kit's tokens, with pan and zoom; Mermaid loads on first use |
 | [`@wails-kit/editor`](frontend/editor/README.md) | `frontend/editor` | Opt-in editors themed by the kit's tokens: a CodeMirror 6 code editor and syntax highlighter, a Markdown editor (Write/Preview) with a safe renderer, and a ProseMirror rich-text editor that reads and writes the same Markdown; one prebuilt ES module per editor, sharing code through chunks |
+| [`@wails-kit/annotate`](frontend/annotate/README.md) | `frontend/annotate` | Dev-only overlay for `dev/annotate`: pick elements, comment, and read the agent's replies on pins; source stamps (`file:line`) for JSX and Vue |
 | [Component gallery](frontend/gallery/README.md) | `frontend/gallery` | Every component of the three UI packages in each state, one page each, with its markup and "Try it" buttons; light, dark, themes and `src/` or `dist/` (not published) |
 
 ## Required Tools
